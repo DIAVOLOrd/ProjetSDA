@@ -21,7 +21,7 @@ public class FenetreReseau extends JFrame {
     private String pseudoConnecte;
     private final JLabel bandeau = new JLabel();
     // Champs préremplis avec le pseudo de la personne connectée.
-    private final java.util.List<JTextField> champsConnecte = new java.util.ArrayList<>();
+    private final ListeSimple<JTextField> champsConnecte = new ListeSimple<>();
     private final JTextArea sortie = new JTextArea(18, 80);
     private final JTabbedPane onglets = new JTabbedPane();
 
@@ -253,7 +253,7 @@ public class FenetreReseau extends JFrame {
         saisie.add(champ);
         if (libelle.startsWith("Pseudo")) {
             champ.setText(pseudoConnecte);
-            champsConnecte.add(champ);
+            champsConnecte.ajouterEnQueue(champ);
         }
         return champ;
     }
@@ -290,7 +290,9 @@ public class FenetreReseau extends JFrame {
             JOptionPane.showMessageDialog(this, "Votre compte a été supprimé.");
             deconnecter();
         } else if (!connecte.getPseudo().equals(pseudoConnecte)) {
-            for (JTextField c : champsConnecte) {
+            ListeSimple<JTextField>.Iterateur it = champsConnecte.iterateur();
+            while (it.aSuivant()) {
+                JTextField c = it.suivant();
                 if (c.getText().equals(pseudoConnecte)) {
                     c.setText(connecte.getPseudo());
                 }
